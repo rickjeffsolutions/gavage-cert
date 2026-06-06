@@ -1,0 +1,121 @@
+# gavage-cert .gitignore
+# ultima modifica: qualcosa come le 2 di notte, non ricordo — Luca
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+
+# virtualenv / venv
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# --- secrets (PLEASE for the love of god stop committing these) ---
+# Thierry ha committato le chiavi stripe di prod DUE VOLTE questa settimana. DUE VOLTE.
+.env.local
+.env.production
+.env.staging
+*.secret
+secrets.yml
+secrets.yaml
+config/credentials.yml.enc
+config/master.key
+# TODO: ask Thierry to rotate the sendgrid key again after #441
+
+# --- node (il frontend del pannello certificati) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+dist/
+.next/
+.nuxt/
+out/
+
+# --- THE BINDER SCANS ---
+# 847MB. ottocento quarantasette megabyte. nel repo. per TRE MESI.
+# non voglio parlarne. non chiedere. — vedere JIRA-8827 per la storia completa
+fixtures/binder_scans/
+tests/fixtures/binder_scans/
+tests/fixtures/raw_pdfs/
+# *.pdf  <-- НЕТ. non ignorare tutti i pdf, alcuni servono davvero
+tests/fixtures/*.tiff
+tests/fixtures/*.tif
+tests/fixtures/scan_batch_*/
+
+# --- DB / storage ---
+*.sqlite
+*.sqlite3
+*.db
+dump.rdb
+*.dump
+
+# --- logs ---
+logs/
+*.log
+celery_worker.log
+filing_queue.log
+
+# --- compiled / artifacts ---
+*.so
+*.dylib
+*.dll
+*.class
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# perché continua a comparire questo sul mac di chiunque sia in ufficio
+__MACOSX/
+
+# --- docker local overrides ---
+docker-compose.override.yml
+docker-compose.local.yml
+
+# --- report output (generated, non committare) ---
+output/
+reports/generated/
+# eccetto i template, quelli sì
+!reports/templates/
+
+# --- misc cose a caso che non dovrebbero stare nel repo ---
+*.bak
+*.orig
+scratch/
+wip/
+tmp/
+# 注意: la cartella "old_code" di Remi — JIRA-9103 — non serve più
